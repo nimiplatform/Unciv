@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.unciv
+public_slug: unciv
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Unciv
+    summary: Local-first turn-based 4X hex-grid strategy game with terrain & resources, fog of war, city founding, tile improvements, tactical combat, a 12-node tech tree, rival AI empires, JSON save/load, and an on-demand AI Imperial Council.
+  zh:
+    display_name: Unciv 六边形 4X 战略文明
+    summary: 本地优先的回合制六边形 4X 文明战略游戏，支持多地形与资源、战争迷雾、开拓建城、工人改良地块、战术交锋、12 节点科技树、对手 AI、JSON 存档与按需 AI 帝国议会战略顾问。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: strategy_advisor
+    capability_contract: text.generate
+    label: AI Imperial Council & Strategy Advisor
+    description: Reviews live empire yields, cities, tech, and threats to recommend a technology path, city production order, tactical steps, and an Imperial Chronicle decree on demand.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4517
+  web:
+    command: pnpm run dev:web
+    local_port: 4517
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Yair Morgenstern and Unciv contributors (yairm210/Unciv); Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/Unciv
+  support_url: https://github.com/nimiplatform/Unciv/issues
