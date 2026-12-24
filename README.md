@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [yairm210/Unciv](https://github.com/yairm210/Unciv)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/nimi/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 # Unciv (Nimi App Adaptation)
 
 Local-first turn-based 4X hex-grid grand strategy game inspired by Civ V, adapted for the Nimi v2 non-intrusive product contract (`managed-web` + `web`).
